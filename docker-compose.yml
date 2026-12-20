@@ -1,0 +1,16 @@
+# One command local run:  docker compose up --build   -> http://localhost:3000
+services:
+  api:
+    build: { context: ./backend, args: { WITH_DEPTH: "${WITH_DEPTH:-0}" } }
+    env_file: [.env]
+    environment:
+      - DATA_DIR=/data
+    volumes:
+      - smoglens-data:/data
+    ports: ["8000:8000"]
+  web:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [api]
+volumes:
+  smoglens-data:
