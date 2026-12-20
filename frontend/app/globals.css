@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aqi: #5eead4;
+  --aqi-soft: rgba(94, 234, 212, 0.18);
+}
+
+html, body { background: #04060c; color: #e7ecf5; }
+body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: rgba(94, 234, 212, 0.3); }
+
+@layer components {
+  .glass {
+    @apply rounded-3xl border border-white/[0.08] bg-white/[0.035] backdrop-blur-xl;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 60px -30px rgba(0,0,0,0.8);
+  }
+  .glass-strong { @apply rounded-3xl border border-white/10 bg-white/[0.06] backdrop-blur-2xl; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs text-white/80; }
+  .label { @apply text-[11px] uppercase tracking-[0.18em] text-white/45; }
+  .btn-glow {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 font-display font-semibold text-ink transition;
+    background: linear-gradient(120deg, #5eead4, #a78bfa 55%, #f0abfc);
+    background-size: 200% 100%;
+    box-shadow: 0 10px 40px -10px rgba(167,139,250,0.7), 0 0 0 1px rgba(255,255,255,0.15) inset;
+  }
+  .btn-glow:hover { background-position: 100% 0; transform: translateY(-1px); }
+  .btn-glow:disabled { @apply cursor-not-allowed opacity-40; transform: none; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white/85 transition hover:bg-white/[0.08]; }
+  .text-gradient { background: linear-gradient(100deg, #f8fafc 10%, #5eead4 45%, #a78bfa 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  }
+}
+
+.scanline {
+  background: linear-gradient(180deg, transparent, rgba(94,234,212,0.0) 30%, rgba(94,234,212,0.55) 50%, rgba(94,234,212,0) 70%, transparent);
+  height: 40%;
+}
+
+.leaflet-container { background: #070a12 !important; font-family: Inter, sans-serif; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgba(12,16,28,0.92) !important; color: #e7ecf5 !important; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+.leaflet-control-attribution { background: rgba(4,6,12,0.6) !important; color: rgba(255,255,255,0.4) !important; }
+.leaflet-control-attribution a { color: rgba(255,255,255,0.6) !important; }
+.pulse-marker { animation: pulse 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulse { 0% { opacity: .55; transform: scale(1);} 100% { opacity: 0; transform: scale(2.6);} }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

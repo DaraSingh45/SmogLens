@@ -1,0 +1,3 @@
+{ "name": "SmogLens", "short_name": "SmogLens", "description": "See the air: PM2.5 from any outdoor photo",
+  "start_url": "/", "display": "standalone", "background_color": "#04060c", "theme_color": "#04060c",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
