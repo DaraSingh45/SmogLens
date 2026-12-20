@@ -1,0 +1,10 @@
+.env
+node_modules/
+frontend/.next/
+frontend/out/
+backend/data/
+backend/tests/_data/
+backend/models/*.onnx
+__pycache__/
+*.pyc
+.DS_Store
